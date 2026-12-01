@@ -1,6 +1,6 @@
-﻿using Ariza.MenuPrincipal;
+﻿
+using Ariza.MenuPrincipal;
 using Clases.Clases;
-using System;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using System.Windows.Forms;
 
 namespace Ariza.Inventario
@@ -20,6 +19,8 @@ namespace Ariza.Inventario
         {
             InitializeComponent();
 
+            AgregarEncabezado();
+
             this.Load += FrmInventario_Load;
             btnGuardarMaterial.Click += btnGuardarMaterial_Click;
             btnEditarMaterial.Click += btnEditarMaterial_Click;
@@ -29,6 +30,66 @@ namespace Ariza.Inventario
             btnLimpiar.Click += btnLimpiar_Click;
         }
 
+        // Encabezado con el logo y nombre original de ARIZA.
+        private void AgregarEncabezado()
+        {
+            Color beigeAriza = Color.FromArgb(234, 220, 185);
+
+            // Desplazar los controles existentes hacia abajo.
+            foreach (Control control in Controls)
+            {
+                control.Top += 108;
+            }
+
+            // Permitir desplazamiento si falta espacio.
+            AutoScroll = true;
+
+            // Panel del encabezado.
+            Panel encabezado = new Panel
+            {
+                BackColor = beigeAriza,
+                Dock = DockStyle.Top,
+                Height = 108
+            };
+
+            // Logo original.
+            PictureBox logoAriza = new PictureBox
+            {
+                Image = Properties.Resources.arizat,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Location = new Point(30, 8),
+                Size = new Size(78, 92)
+            };
+
+            // Nombre ARIZA.
+            Label marcaAriza = new Label
+            {
+                Text = "ARIZA",
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Segoe UI", 34F, FontStyle.Bold),
+                Bounds = new Rectangle(220, 0, 474, 108),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left
+            };
+
+            encabezado.Controls.Add(logoAriza);
+            encabezado.Controls.Add(marcaAriza);
+
+            Controls.Add(encabezado);
+            encabezado.BringToFront();
+
+            // Centrar el nombre ARIZA.
+            marcaAriza.Left =
+                (encabezado.ClientSize.Width - marcaAriza.Width) / 2;
+
+            // Mantener centrado el nombre al cambiar
+            // el tamaño de la ventana.
+            encabezado.Resize += (sender, e) =>
+            {
+                marcaAriza.Left =
+                    (encabezado.ClientSize.Width - marcaAriza.Width) / 2;
+            };
+        }
 
         private void FrmInventario_Load(object sender, EventArgs e)
         {
@@ -63,7 +124,6 @@ namespace Ariza.Inventario
                 );
             }
         }
-
 
         private void btnGuardarMaterial_Click(object sender, EventArgs e)
         {
@@ -112,14 +172,15 @@ namespace Ariza.Inventario
             }
         }
 
-
-        private void cmbUnidadMedida_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmbUnidadMedida_SelectedIndexChanged(
+            object sender, EventArgs e)
         {
 
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
+
         }
 
         private int idMaterialSeleccionado = 0;
@@ -221,7 +282,6 @@ namespace Ariza.Inventario
             }
         }
 
-
         private void btnCambiarEstado_Click(object sender, EventArgs e)
         {
             if (dgvMateriales.CurrentRow == null)
@@ -276,7 +336,6 @@ namespace Ariza.Inventario
             }
         }
 
-
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             txtNombreMaterial.Clear();
@@ -295,8 +354,6 @@ namespace Ariza.Inventario
 
             MessageBox.Show("Campos limpiados correctamente.");
         }
-
-
 
         private void txtBuscarMaterial_TextChanged(object sender, EventArgs e)
         {
@@ -331,11 +388,4 @@ namespace Ariza.Inventario
             Hide();
         }
     }
-
 }
-
-
-
-
-
-
