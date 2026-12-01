@@ -17,12 +17,17 @@ namespace Ariza.MenuPrincipal
         {
             InitializeComponent();
             AplicarPermisos();
+
             btnInventario.Click += btnInventario_Click;
 
             toolTip1.SetToolTip(
                 btnUsuarios,
                 "Abre la lista de usuarios"
             );
+        }
+
+        private void FrmMenuPrincipal_Load(object sender, EventArgs e)
+        {
         }
 
         private void AplicarPermisos()
@@ -36,6 +41,7 @@ namespace Ariza.MenuPrincipal
                 ClaseSesionUsuario.Rol == RolUsuario.Administrador ||
                 ClaseSesionUsuario.Rol == RolUsuario.Gestor ||
                 ClaseSesionUsuario.Rol == RolUsuario.Consultor;
+
             btnInventario.Visible = true;
         }
 
@@ -99,17 +105,12 @@ namespace Ariza.MenuPrincipal
             this.Hide();
         }
 
-
         private void btnInventario_Click(object? sender, EventArgs e)
         {
             FrmInventario frm = new FrmInventario();
             frm.Show();
             this.Hide();
-
-
         }
-
-
 
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
