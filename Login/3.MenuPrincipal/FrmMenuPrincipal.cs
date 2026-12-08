@@ -1,28 +1,46 @@
-﻿using Ariza.CalculoInsumos;
+﻿
+using Ariza.CalculoInsumos;
 using Ariza.Clientes;
 using Ariza.Login;
 using Ariza.Usuarios;
 using Ariza.Inventario;
+using Ariza.Vitolas;
+using Ariza._8.Pedidos;
 using Clases.Clases;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using Ariza._8.Pedidos;
 
 namespace Ariza.MenuPrincipal
 {
     public partial class FrmMenuPrincipal : Form
     {
+        private readonly Button btnVitolas;
+
         public FrmMenuPrincipal()
         {
             InitializeComponent();
+
+            // Crear botón de Vitolas
+            btnVitolas = CrearBotonVitolas();
+
+            // Aplicar permisos según el usuario
             AplicarPermisos();
 
+            // Configurar evento de Inventario
+            btnInventario.Click -= btnInventario_Click;
             btnInventario.Click += btnInventario_Click;
 
+            // Tooltip de Usuarios
             toolTip1.SetToolTip(
                 btnUsuarios,
                 "Abre la lista de usuarios"
+            );
+
+            // Tooltip de Vitolas
+            toolTip1.SetToolTip(
+                btnVitolas,
+                "Abrir gestión de vitolas"
             );
         }
 
@@ -30,22 +48,118 @@ namespace Ariza.MenuPrincipal
         {
         }
 
+        // =========================================
+        // PERMISOS DE USUARIOS
+        // =========================================
+
         private void AplicarPermisos()
         {
-            // Administrador: acceso a Usuarios.
-            btnUsuarios.Visible =
+            bool esAdministrador =
                 ClaseSesionUsuario.Rol == RolUsuario.Administrador;
 
-            // Administrador, Gestor y Consultor: acceso a Clientes.
-            btnClientes.Visible =
-                ClaseSesionUsuario.Rol == RolUsuario.Administrador ||
-                ClaseSesionUsuario.Rol == RolUsuario.Gestor ||
+            bool esGestor =
+                ClaseSesionUsuario.Rol == RolUsuario.Gestor;
+
+            bool esConsultor =
                 ClaseSesionUsuario.Rol == RolUsuario.Consultor;
 
+            // Solo el administrador accede a Usuarios
+            btnUsuarios.Visible = esAdministrador;
+
+            // Clientes
+            btnClientes.Visible =
+                esAdministrador || esGestor || esConsultor;
+
+            // Inventario (conservar comportamiento actual)
             btnInventario.Visible = true;
+
+            // Vitolas
+            btnVitolas.Visible =
+                esAdministrador || esGestor || esConsultor;
         }
 
-        private void btnCalculoInsumos_Click(object sender, EventArgs e)
+        // =========================================
+        // CREAR BOTÓN DE VITOLAS
+        // =========================================
+
+        private Button CrearBotonVitolas()
+        {
+            Button boton = new Button
+            {
+                Name = "btnVitolas",
+                Text = "Vitolas",
+
+                // Mantener el estilo de Clientes
+                Size = btnClientes.Size,
+                Font = btnClientes.Font,
+                BackColor = btnClientes.BackColor,
+                ForeColor = btnClientes.ForeColor,
+                FlatStyle = btnClientes.FlatStyle,
+                UseVisualStyleBackColor =
+                    btnClientes.UseVisualStyleBackColor
+            };
+
+            // Utilizar el contenedor de Clientes
+            Control contenedor = btnClientes.Parent ?? this;
+
+            int posicionX = btnClientes.Right + 15;
+            int posicionY = btnClientes.Top;
+
+            // Si no cabe a la derecha,
+            // colocarlo debajo de Clientes.
+            if (posicionX + boton.Width >
+                contenedor.ClientSize.Width)
+            {
+                posicionX = btnClientes.Left;
+                posicionY = btnClientes.Bottom + 15;
+            }
+
+            boton.Location = new Point(
+                posicionX,
+                posicionY
+            );
+
+            contenedor.Controls.Add(boton);
+
+            // Evento para abrir Vitolas
+            boton.Click += btnVitolas_Click;
+
+            boton.BringToFront();
+
+            return boton;
+        }
+
+        // =========================================
+        // ABRIR MÓDULO DE VITOLAS
+        // =========================================
+
+        private void btnVitolas_Click(object sender, EventArgs e)
+        {
+            if (ClaseSesionUsuario.Rol != RolUsuario.Administrador &&
+                ClaseSesionUsuario.Rol != RolUsuario.Gestor &&
+                ClaseSesionUsuario.Rol != RolUsuario.Consultor)
+            {
+                MessageBox.Show(
+                    "No tienes permisos para acceder a Vitolas.",
+                    "Acceso denegado",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            FrmVitolas frm = new FrmVitolas();
+            frm.Show();
+            this.Hide();
+        }
+
+        // =========================================
+        // CÁLCULO DE INSUMOS
+        // =========================================
+
+        private void btnCalculoInsumos_Click(
+            object sender, EventArgs e)
         {
             using (var formulario = new FrmCalculoInsumos())
             {
@@ -55,6 +169,10 @@ namespace Ariza.MenuPrincipal
                 formulario.ShowDialog(this);
             }
         }
+
+        // =========================================
+        // USUARIOS
+        // =========================================
 
         private void btnUsuarios_Click(object sender, EventArgs e)
         {
@@ -75,7 +193,12 @@ namespace Ariza.MenuPrincipal
             this.Hide();
         }
 
-        private void btnCerrarSesion_Click(object sender, EventArgs e)
+        // =========================================
+        // CERRAR SESIÓN
+        // =========================================
+
+        private void btnCerrarSesion_Click(
+            object sender, EventArgs e)
         {
             ClaseSesionUsuario.Cerrarsesion();
 
@@ -83,6 +206,10 @@ namespace Ariza.MenuPrincipal
             frm.Show();
             this.Hide();
         }
+
+        // =========================================
+        // CLIENTES
+        // =========================================
 
         private void btnClientes_Click(object sender, EventArgs e)
         {
@@ -105,28 +232,21 @@ namespace Ariza.MenuPrincipal
             this.Hide();
         }
 
-        private void btnInventario_Click(object? sender, EventArgs e)
+        // =========================================
+        // INVENTARIO
+        // =========================================
+
+        private void btnInventario_Click(
+            object? sender, EventArgs e)
         {
             FrmInventario frm = new FrmInventario();
             frm.Show();
             this.Hide();
         }
 
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void toolTip1_Popup(object sender, PopupEventArgs e)
-        {
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-        }
+        // =========================================
+        // PEDIDOS
+        // =========================================
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -135,11 +255,39 @@ namespace Ariza.MenuPrincipal
             this.Hide();
         }
 
+        // =========================================
+        // BOTÓN EXISTENTE DE CÁLCULO DE INSUMOS
+        // =========================================
+
         private void button1_Click_1(object sender, EventArgs e)
         {
             FrmCalculoInsumos frm = new FrmCalculoInsumos();
             frm.Show();
             this.Hide();
+        }
+
+        // =========================================
+        // EVENTOS EXISTENTES DEL DISEÑADOR
+        // =========================================
+
+        private void panel2_Paint(
+            object sender, PaintEventArgs e)
+        {
+        }
+
+        private void pictureBox1_Click(
+            object sender, EventArgs e)
+        {
+        }
+
+        private void toolTip1_Popup(
+            object sender, PopupEventArgs e)
+        {
+        }
+
+        private void label1_Click(
+            object sender, EventArgs e)
+        {
         }
     }
 }
