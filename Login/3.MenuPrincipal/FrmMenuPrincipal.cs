@@ -27,6 +27,8 @@ namespace Ariza.MenuPrincipal
             // Aplicar permisos según el usuario
             AplicarPermisos();
 
+            AgregarIconoMateriaPrima();
+
             // Configurar evento de Inventario
             btnInventario.Click -= btnInventario_Click;
             btnInventario.Click += btnInventario_Click;
@@ -42,6 +44,28 @@ namespace Ariza.MenuPrincipal
                 btnVitolas,
                 "Abrir gestión de vitolas"
             );
+        }
+
+        // Imagen de Materia Prima
+        private void AgregarIconoMateriaPrima()
+        {
+            PictureBox picMateriaPrima = new PictureBox
+            {
+                Name = "picMateriaPrima",
+                BackColor = Color.Transparent,
+                Image = Properties.Resources.materiaprima,
+                Location = new Point(
+                    pictureBox5.Left,
+                    btnInventario.Top
+                ),
+                Size = pictureBox5.Size,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Anchor = btnInventario.Anchor,
+                TabStop = false
+            };
+
+            Controls.Add(picMateriaPrima);
+            picMateriaPrima.BringToFront();
         }
 
         private void FrmMenuPrincipal_Load(object sender, EventArgs e)
