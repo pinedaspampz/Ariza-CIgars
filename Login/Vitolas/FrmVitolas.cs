@@ -274,7 +274,7 @@ namespace Ariza.Vitolas
         }
 
         private void DgvVitolas_CellClick(
-            object sender, DataGridViewCellEventArgs e)
+            object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
@@ -435,6 +435,11 @@ namespace Ariza.Vitolas
                 MessageBox.Show(
                     "Error al desactivar: " + ex.Message);
             }
+        }
+
+        private void InitializeComponent()
+        {
+
         }
 
         private void LimpiarCampos()

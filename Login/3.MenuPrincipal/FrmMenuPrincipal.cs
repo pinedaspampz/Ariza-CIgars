@@ -15,23 +15,20 @@ namespace Ariza.MenuPrincipal
 {
     public partial class FrmMenuPrincipal : Form
     {
-        private readonly Button btnVitolas;
 
         public FrmMenuPrincipal()
         {
             InitializeComponent();
 
-            // Crear botón de Vitolas
-            btnVitolas = CrearBotonVitolas();
+            
 
             // Aplicar permisos según el usuario
             AplicarPermisos();
 
-            AgregarIconoMateriaPrima();
+
 
             // Configurar evento de Inventario
-            btnInventario.Click -= btnInventario_Click;
-            btnInventario.Click += btnInventario_Click;
+
 
             // Tooltip de Usuarios
             toolTip1.SetToolTip(
@@ -47,26 +44,7 @@ namespace Ariza.MenuPrincipal
         }
 
         // Imagen de Materia Prima
-        private void AgregarIconoMateriaPrima()
-        {
-            PictureBox picMateriaPrima = new PictureBox
-            {
-                Name = "picMateriaPrima",
-                BackColor = Color.Transparent,
-                Image = Properties.Resources.materiaprima,
-                Location = new Point(
-                    pictureBox5.Left,
-                    btnInventario.Top
-                ),
-                Size = pictureBox5.Size,
-                SizeMode = PictureBoxSizeMode.Zoom,
-                Anchor = btnInventario.Anchor,
-                TabStop = false
-            };
 
-            Controls.Add(picMateriaPrima);
-            picMateriaPrima.BringToFront();
-        }
 
         private void FrmMenuPrincipal_Load(object sender, EventArgs e)
         {
@@ -95,88 +73,17 @@ namespace Ariza.MenuPrincipal
                 esAdministrador || esGestor || esConsultor;
 
             // Inventario (conservar comportamiento actual)
-            btnInventario.Visible = true;
+
 
             // Vitolas
-            btnVitolas.Visible =
-                esAdministrador || esGestor || esConsultor;
+            
         }
 
         // =========================================
         // CREAR BOTÓN DE VITOLAS
         // =========================================
 
-        private Button CrearBotonVitolas()
-        {
-            Button boton = new Button
-            {
-                Name = "btnVitolas",
-                Text = "Vitolas",
-
-                // Mantener el estilo de Clientes
-                Size = btnClientes.Size,
-                Font = btnClientes.Font,
-                BackColor = btnClientes.BackColor,
-                ForeColor = btnClientes.ForeColor,
-                FlatStyle = btnClientes.FlatStyle,
-                UseVisualStyleBackColor =
-                    btnClientes.UseVisualStyleBackColor
-            };
-
-            // Utilizar el contenedor de Clientes
-            Control contenedor = btnClientes.Parent ?? this;
-
-            int posicionX = btnClientes.Right + 15;
-            int posicionY = btnClientes.Top;
-
-            // Si no cabe a la derecha,
-            // colocarlo debajo de Clientes.
-            if (posicionX + boton.Width >
-                contenedor.ClientSize.Width)
-            {
-                posicionX = btnClientes.Left;
-                posicionY = btnClientes.Bottom + 15;
-            }
-
-            boton.Location = new Point(
-                posicionX,
-                posicionY
-            );
-
-            contenedor.Controls.Add(boton);
-
-            // Evento para abrir Vitolas
-            boton.Click += btnVitolas_Click;
-
-            boton.BringToFront();
-
-            return boton;
-        }
-
-        // =========================================
-        // ABRIR MÓDULO DE VITOLAS
-        // =========================================
-
-        private void btnVitolas_Click(object sender, EventArgs e)
-        {
-            if (ClaseSesionUsuario.Rol != RolUsuario.Administrador &&
-                ClaseSesionUsuario.Rol != RolUsuario.Gestor &&
-                ClaseSesionUsuario.Rol != RolUsuario.Consultor)
-            {
-                MessageBox.Show(
-                    "No tienes permisos para acceder a Vitolas.",
-                    "Acceso denegado",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
-                return;
-            }
-
-            FrmVitolas frm = new FrmVitolas();
-            frm.Show();
-            this.Hide();
-        }
+        
 
         // =========================================
         // CÁLCULO DE INSUMOS
@@ -312,6 +219,13 @@ namespace Ariza.MenuPrincipal
         private void label1_Click(
             object sender, EventArgs e)
         {
+        }
+
+        private void btnVitola_Click(object sender, EventArgs e)
+        {
+            FrmVitolas frm = new FrmVitolas();
+            frm.Show();
+            this.Hide();
         }
     }
 }

@@ -251,7 +251,6 @@
         private Button btnBuscarCliente;
         private Button button2;
         private TextBox txtBuscarCliente;
-        private Button button1;
         private Button btnEliminarCliente;
     }
 }

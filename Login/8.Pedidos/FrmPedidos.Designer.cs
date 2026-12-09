@@ -34,30 +34,24 @@
             btnMenuPrincipal = new Button();
             label2 = new Label();
             panel1 = new Panel();
-            comboBox2 = new ComboBox();
+            btnActualizar = new Button();
+            btnLimpiar = new Button();
+            nUDCantidadpuros = new NumericUpDown();
+            btnRegistrar = new Button();
+            label11 = new Label();
+            cmbEstado = new ComboBox();
+            cmbVitola = new ComboBox();
+            label8 = new Label();
+            label7 = new Label();
+            label6 = new Label();
+            cmbCliente = new ComboBox();
             label5 = new Label();
             label3 = new Label();
-            label4 = new Label();
-            label6 = new Label();
-            label7 = new Label();
-            label8 = new Label();
-            label9 = new Label();
-            comboBox1 = new ComboBox();
-            comboBox3 = new ComboBox();
-            comboBox5 = new ComboBox();
-            comboBox6 = new ComboBox();
-            comboBox8 = new ComboBox();
-            label10 = new Label();
-            textBox1 = new TextBox();
-            label11 = new Label();
-            dgvDisponibilidadBodega = new DataGridView();
             dgvPedidos = new DataGridView();
-            button1 = new Button();
-            button2 = new Button();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvDisponibilidadBodega).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nUDCantidadpuros).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvPedidos).BeginInit();
             SuspendLayout();
             // 
@@ -66,6 +60,7 @@
             panel2.BackColor = Color.FromArgb(234, 220, 185);
             panel2.Controls.Add(label1);
             panel2.Controls.Add(pictureBox1);
+            panel2.Controls.Add(btnMenuPrincipal);
             panel2.Location = new Point(0, 1);
             panel2.Name = "panel2";
             panel2.Size = new Size(801, 159);
@@ -94,7 +89,7 @@
             // 
             // btnMenuPrincipal
             // 
-            btnMenuPrincipal.Location = new Point(631, 557);
+            btnMenuPrincipal.Location = new Point(596, 68);
             btnMenuPrincipal.Name = "btnMenuPrincipal";
             btnMenuPrincipal.Size = new Size(158, 23);
             btnMenuPrincipal.TabIndex = 7;
@@ -112,33 +107,118 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnActualizar);
+            panel1.Controls.Add(btnLimpiar);
+            panel1.Controls.Add(nUDCantidadpuros);
+            panel1.Controls.Add(btnRegistrar);
             panel1.Controls.Add(label11);
-            panel1.Controls.Add(textBox1);
-            panel1.Controls.Add(label10);
-            panel1.Controls.Add(comboBox8);
-            panel1.Controls.Add(comboBox6);
-            panel1.Controls.Add(comboBox5);
-            panel1.Controls.Add(comboBox3);
-            panel1.Controls.Add(comboBox1);
-            panel1.Controls.Add(label9);
+            panel1.Controls.Add(cmbEstado);
+            panel1.Controls.Add(cmbVitola);
             panel1.Controls.Add(label8);
             panel1.Controls.Add(label7);
             panel1.Controls.Add(label6);
-            panel1.Controls.Add(label4);
-            panel1.Controls.Add(comboBox2);
+            panel1.Controls.Add(cmbCliente);
             panel1.Controls.Add(label5);
             panel1.Location = new Point(26, 187);
             panel1.Name = "panel1";
-            panel1.Size = new Size(748, 348);
+            panel1.Size = new Size(748, 298);
             panel1.TabIndex = 11;
             // 
-            // comboBox2
+            // btnActualizar
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(40, 49);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(665, 23);
-            comboBox2.TabIndex = 15;
+            btnActualizar.Location = new Point(402, 201);
+            btnActualizar.Name = "btnActualizar";
+            btnActualizar.Size = new Size(158, 23);
+            btnActualizar.TabIndex = 33;
+            btnActualizar.Text = "Actualizar Campos";
+            btnActualizar.UseVisualStyleBackColor = true;
+            btnActualizar.Click += btnActualizar_Click;
+            // 
+            // btnLimpiar
+            // 
+            btnLimpiar.Location = new Point(402, 159);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(158, 23);
+            btnLimpiar.TabIndex = 20;
+            btnLimpiar.Text = "Limpiar Campos";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnLimpiar_Click;
+            // 
+            // nUDCantidadpuros
+            // 
+            nUDCantidadpuros.Location = new Point(38, 185);
+            nUDCantidadpuros.Name = "nUDCantidadpuros";
+            nUDCantidadpuros.Size = new Size(120, 23);
+            nUDCantidadpuros.TabIndex = 32;
+            // 
+            // btnRegistrar
+            // 
+            btnRegistrar.Location = new Point(402, 115);
+            btnRegistrar.Name = "btnRegistrar";
+            btnRegistrar.Size = new Size(158, 23);
+            btnRegistrar.TabIndex = 19;
+            btnRegistrar.Text = "Registrar Pedido";
+            btnRegistrar.UseVisualStyleBackColor = true;
+            btnRegistrar.Click += btnRegistrar_Click;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(367, 251);
+            label11.Name = "label11";
+            label11.Size = new Size(0, 15);
+            label11.TabIndex = 30;
+            // 
+            // cmbEstado
+            // 
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(40, 245);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(338, 23);
+            cmbEstado.TabIndex = 27;
+            // 
+            // cmbVitola
+            // 
+            cmbVitola.FormattingEnabled = true;
+            cmbVitola.Location = new Point(40, 106);
+            cmbVitola.Name = "cmbVitola";
+            cmbVitola.Size = new Size(321, 23);
+            cmbVitola.TabIndex = 22;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(40, 88);
+            label8.Name = "label8";
+            label8.Size = new Size(37, 15);
+            label8.TabIndex = 19;
+            label8.Text = "Vitola";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(40, 150);
+            label7.Name = "label7";
+            label7.Size = new Size(104, 15);
+            label7.TabIndex = 18;
+            label7.Text = "Cantidad de Puros";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(40, 227);
+            label6.Name = "label6";
+            label6.Size = new Size(42, 15);
+            label6.TabIndex = 17;
+            label6.Text = "Estado";
+            // 
+            // cmbCliente
+            // 
+            cmbCliente.FormattingEnabled = true;
+            cmbCliente.Location = new Point(40, 49);
+            cmbCliente.Name = "cmbCliente";
+            cmbCliente.Size = new Size(665, 23);
+            cmbCliente.TabIndex = 15;
             // 
             // label5
             // 
@@ -158,174 +238,36 @@
             label3.TabIndex = 16;
             label3.Text = "Parametro del pedido";
             // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(367, 86);
-            label4.Name = "label4";
-            label4.Size = new Size(75, 15);
-            label4.TabIndex = 16;
-            label4.Text = "Tipo de puro";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(367, 206);
-            label6.Name = "label6";
-            label6.Size = new Size(54, 15);
-            label6.TabIndex = 17;
-            label6.Text = "Urgencia";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(40, 206);
-            label7.Name = "label7";
-            label7.Size = new Size(104, 15);
-            label7.TabIndex = 18;
-            label7.Text = "Cantidad de Puros";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(40, 143);
-            label8.Name = "label8";
-            label8.Size = new Size(37, 15);
-            label8.TabIndex = 19;
-            label8.Text = "Vitola";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(40, 86);
-            label9.Name = "label9";
-            label9.Size = new Size(40, 15);
-            label9.TabIndex = 20;
-            label9.Text = "Marca";
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(40, 104);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(321, 23);
-            comboBox1.TabIndex = 21;
-            // 
-            // comboBox3
-            // 
-            comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(40, 161);
-            comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(321, 23);
-            comboBox3.TabIndex = 22;
-            // 
-            // comboBox5
-            // 
-            comboBox5.FormattingEnabled = true;
-            comboBox5.Location = new Point(367, 104);
-            comboBox5.Name = "comboBox5";
-            comboBox5.Size = new Size(338, 23);
-            comboBox5.TabIndex = 24;
-            // 
-            // comboBox6
-            // 
-            comboBox6.FormattingEnabled = true;
-            comboBox6.Location = new Point(367, 161);
-            comboBox6.Name = "comboBox6";
-            comboBox6.Size = new Size(338, 23);
-            comboBox6.TabIndex = 25;
-            // 
-            // comboBox8
-            // 
-            comboBox8.FormattingEnabled = true;
-            comboBox8.Location = new Point(367, 224);
-            comboBox8.Name = "comboBox8";
-            comboBox8.Size = new Size(338, 23);
-            comboBox8.TabIndex = 27;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(367, 143);
-            label10.Name = "label10";
-            label10.Size = new Size(75, 15);
-            label10.TabIndex = 28;
-            label10.Text = "Presentacion";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(44, 224);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(317, 23);
-            textBox1.TabIndex = 29;
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(367, 251);
-            label11.Name = "label11";
-            label11.Size = new Size(0, 15);
-            label11.TabIndex = 30;
-            // 
-            // dgvDisponibilidadBodega
-            // 
-            dgvDisponibilidadBodega.AllowUserToOrderColumns = true;
-            dgvDisponibilidadBodega.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvDisponibilidadBodega.Location = new Point(902, 34);
-            dgvDisponibilidadBodega.Name = "dgvDisponibilidadBodega";
-            dgvDisponibilidadBodega.Size = new Size(240, 150);
-            dgvDisponibilidadBodega.TabIndex = 17;
-            // 
             // dgvPedidos
             // 
             dgvPedidos.AllowUserToOrderColumns = true;
             dgvPedidos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPedidos.Location = new Point(902, 258);
+            dgvPedidos.Location = new Point(29, 519);
             dgvPedidos.Name = "dgvPedidos";
-            dgvPedidos.Size = new Size(240, 150);
+            dgvPedidos.Size = new Size(745, 208);
             dgvPedidos.TabIndex = 18;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(817, 461);
-            button1.Name = "button1";
-            button1.Size = new Size(158, 23);
-            button1.TabIndex = 19;
-            button1.Text = "Registrar Pedido";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(1009, 461);
-            button2.Name = "button2";
-            button2.Size = new Size(158, 23);
-            button2.TabIndex = 20;
-            button2.Text = "Limpiar Campos";
-            button2.UseVisualStyleBackColor = true;
+            dgvPedidos.CellContentClick += dgvPedidos_CellContentClick;
             // 
             // FrmPedidos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(1282, 888);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            ClientSize = new Size(801, 740);
             Controls.Add(dgvPedidos);
-            Controls.Add(dgvDisponibilidadBodega);
             Controls.Add(label3);
             Controls.Add(panel1);
             Controls.Add(label2);
-            Controls.Add(btnMenuPrincipal);
             Controls.Add(panel2);
             Name = "FrmPedidos";
             Text = "Ariza - Pedidos";
+            Load += FrmPedidos_Load;
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvDisponibilidadBodega).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nUDCantidadpuros).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvPedidos).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -339,25 +281,19 @@
         private Button btnMenuPrincipal;
         private Label label2;
         private Panel panel1;
-        private ComboBox comboBox2;
+        private ComboBox cmbCliente;
         private Label label5;
         private Label label3;
-        private ComboBox comboBox5;
-        private ComboBox comboBox3;
-        private ComboBox comboBox1;
-        private Label label9;
+        private ComboBox cmbVitola;
         private Label label8;
         private Label label7;
         private Label label6;
-        private Label label4;
-        private Label label10;
-        private ComboBox comboBox8;
-        private ComboBox comboBox6;
+        private ComboBox cmbEstado;
         private Label label11;
-        private TextBox textBox1;
-        private DataGridView dgvDisponibilidadBodega;
         private DataGridView dgvPedidos;
-        private Button button1;
-        private Button button2;
+        private Button btnRegistrar;
+        private Button btnLimpiar;
+        private NumericUpDown nUDCantidadpuros;
+        private Button btnActualizar;
     }
 }
