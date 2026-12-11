@@ -219,6 +219,7 @@
             cmbCliente.Name = "cmbCliente";
             cmbCliente.Size = new Size(665, 23);
             cmbCliente.TabIndex = 15;
+            cmbCliente.SelectedIndexChanged += cmbCliente_SelectedIndexChanged;
             // 
             // label5
             // 

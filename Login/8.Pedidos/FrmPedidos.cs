@@ -58,14 +58,28 @@ namespace Ariza._8.Pedidos
 
         private void CargarCombos()
         {
-            cmbCliente.DataSource = datos.ListarClientesActivos();
+            DataTable dtClientes = datos.ListarClientesActivos();
+            DataRow filaCliente = dtClientes.NewRow();
+            filaCliente["idCliente"] = 0;
+            filaCliente["nombreCompleto"] = "---Seleccione un Cliente---";
+            dtClientes.Rows.InsertAt(filaCliente, 0);
+
+            cmbCliente.DataSource = dtClientes;
             cmbCliente.DisplayMember = "nombreCompleto";
             cmbCliente.ValueMember = "idCliente";
 
-            cmbVitola.DataSource = datos.ListarVitolasActivas();
+            
+            DataTable dtVitolas = datos.ListarVitolasActivas();
+            DataRow filaVitola = dtVitolas.NewRow();
+            filaVitola["idVitola"] = 0;
+            filaVitola["vitola"] = "---Seleccione una Vitola---";
+            dtVitolas.Rows.InsertAt(filaVitola, 0);
+
+            cmbVitola.DataSource = dtVitolas;
             cmbVitola.DisplayMember = "vitola";
             cmbVitola.ValueMember = "idVitola";
 
+            
             cmbEstado.Items.Clear();
             cmbEstado.Items.AddRange(new string[] { "Pendiente", "En Proceso", "Completado", "Cancelado" });
             cmbEstado.SelectedIndex = 0;
@@ -175,6 +189,11 @@ namespace Ariza._8.Pedidos
 
             btnRegistrar.Enabled = true;
             btnActualizar.Enabled = false;
+        }
+
+        private void cmbCliente_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
