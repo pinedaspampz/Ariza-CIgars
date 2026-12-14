@@ -1,3 +1,4 @@
+CREATE DATABASE ArizaCigars
 
 CREATE TABLE Roles (
     idRol INT IDENTITY(1,1) PRIMARY KEY,
@@ -13,21 +14,13 @@ CREATE TABLE Clientes (
     estado BIT NOT NULL DEFAULT 1
 );
 
-CREATE TABLE Productos (
-    idProducto INT IDENTITY(1,1) PRIMARY KEY,
-    nombreProducto VARCHAR(100) NOT NULL,
-    vitola VARCHAR(50),
-    descripcion VARCHAR(255),
-    costoFabricacion DECIMAL(18,2),
-    estado BIT NOT NULL DEFAULT 1
-);
-
-CREATE TABLE Inventario_Materiales (
-    idMaterial INT IDENTITY(1,1) PRIMARY KEY,
-    tipoCategoria VARCHAR(50) NOT NULL,
-    nombreMaterial VARCHAR(100) NOT NULL,
-    unidadMedida VARCHAR(20) NOT NULL,
-    costoUnidad DECIMAL(18,2),
+CREATE TABLE Vitolas (
+    idVitola INT IDENTITY(1,1) PRIMARY KEY,
+    vitola VARCHAR(30),
+    capa DECIMAL(6,2),
+    banda DECIMAL(6,2),
+    tripa DECIMAL(6,2),
+    picadura DECIMAL(6,2),
     estado BIT NOT NULL DEFAULT 1
 );
 
@@ -42,15 +35,6 @@ CREATE TABLE Usuarios (
     CONSTRAINT FK_Usuarios_Roles FOREIGN KEY (idRol) REFERENCES Roles(idRol)
 );
 
-CREATE TABLE Receta (
-    idReceta INT IDENTITY(1,1) PRIMARY KEY,
-    idProducto INT NOT NULL,
-    idMaterial INT NOT NULL,
-    cantidadRequerida DECIMAL(18,4) NOT NULL,
-    costoUnidad DECIMAL(18,2),
-    CONSTRAINT FK_Receta_Productos FOREIGN KEY (idProducto) REFERENCES Productos(idProducto),
-    CONSTRAINT FK_Receta_Materiales FOREIGN KEY (idMaterial) REFERENCES Inventario_Materiales(idMaterial)
-);
 
 
 CREATE TABLE Pedidos (
@@ -58,8 +42,6 @@ CREATE TABLE Pedidos (
     idCliente INT NOT NULL,
     idUsuario INT NOT NULL,
     fechaPedido DATETIME NOT NULL DEFAULT GETDATE(),
-    estadoPedido VARCHAR(50) NOT NULL,
-    observaciones VARCHAR(MAX),
     CONSTRAINT FK_Pedidos_Clientes FOREIGN KEY (idCliente) REFERENCES Clientes(idCliente),
     CONSTRAINT FK_Pedidos_Usuarios FOREIGN KEY (idUsuario) REFERENCES Usuarios(idUsuario)
 );
@@ -67,18 +49,8 @@ CREATE TABLE Pedidos (
 CREATE TABLE Detalle_Pedido (
     idDetallePedido INT IDENTITY(1,1) PRIMARY KEY,
     idPedido INT NOT NULL,
-    idProducto INT NOT NULL, 
-    tipoEmpaque VARCHAR(50),
+    idVitola INT NOT NULL, 
     cantidad INT NOT NULL,
     CONSTRAINT FK_DetallePedido_Pedidos FOREIGN KEY (idPedido) REFERENCES Pedidos(idPedido),
-    CONSTRAINT FK_DetallePedido_Productos FOREIGN KEY (idProducto) REFERENCES Productos(idProducto)
-);
-
-CREATE TABLE Calculo_Insumos (
-    idCalculo INT IDENTITY(1,1) PRIMARY KEY,
-    idPedido INT NOT NULL,
-    idMaterial INT NOT NULL,
-    cantidadRequerida DECIMAL(18,4) NOT NULL,
-    CONSTRAINT FK_CalculoInsumos_Pedidos FOREIGN KEY (idPedido) REFERENCES Pedidos(idPedido),
-    CONSTRAINT FK_CalculoInsumos_Materiales FOREIGN KEY (idMaterial) REFERENCES Inventario_Materiales(idMaterial)
+    CONSTRAINT FK_DetallePedido_Vitolas FOREIGN KEY (idVitola) REFERENCES Vitolas(idVitola)
 );
