@@ -2,6 +2,8 @@
 
 Aplicación de escritorio desarrollada en **C# (Windows Forms)** y **SQL Server** para la administración y gestión operativa de **Ariza Cigars** (usuarios, clientes, vitolas y pedidos).
 
+* **Fabricio Josue Torrez (`@fabriciojosue14`):** Desarrollo completo del Módulo de Gestión de Vitolas (interfaz, CRUD, validaciones y consultas SQL).
+
 ---
 
 ##  Requisitos Previos
