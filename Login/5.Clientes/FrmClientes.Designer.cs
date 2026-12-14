@@ -1,228 +1,264 @@
-﻿namespace Ariza.Clientes
+﻿
+namespace Ariza.Clientes
 {
     partial class FrmClientes
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+            panelEncabezado = new Panel();
+            logoAriza = new PictureBox();
+            marcaAriza = new Label();
             btnMenuPrincpal = new Button();
             txtNombreCompleto = new TextBox();
             txtCorreo = new TextBox();
             txtTelefono = new TextBox();
+            txtBuscarCliente = new TextBox();
             btnGuardarCliente = new Button();
             btnLimpiar = new Button();
+            btnEditarCliente = new Button();
+            btnActualizarCliente = new Button();
+            btnBuscarCliente = new Button();
+            btnEliminarCliente = new Button();
             dvgClientes = new DataGridView();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
-            btnEditarCliente = new Button();
-            btnActualizarCliente = new Button();
-            btnBuscarCliente = new Button();
-            button2 = new Button();
-            txtBuscarCliente = new TextBox();
-            btnEliminarCliente = new Button();
+            label5 = new Label();
+            panelEncabezado.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)logoAriza).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dvgClientes).BeginInit();
             SuspendLayout();
             // 
+            // panelEncabezado
+            // 
+            panelEncabezado.BackColor = Color.FromArgb(234, 220, 185);
+            panelEncabezado.Controls.Add(logoAriza);
+            panelEncabezado.Controls.Add(marcaAriza);
+            panelEncabezado.Controls.Add(btnMenuPrincpal);
+            panelEncabezado.Dock = DockStyle.Top;
+            panelEncabezado.Location = new Point(0, 0);
+            panelEncabezado.Name = "panelEncabezado";
+            panelEncabezado.Size = new Size(914, 108);
+            panelEncabezado.TabIndex = 0;
+            // 
+            // logoAriza
+            // 
+            logoAriza.Image = Properties.Resources.arizat;
+            logoAriza.Location = new Point(30, 8);
+            logoAriza.Name = "logoAriza";
+            logoAriza.Size = new Size(78, 92);
+            logoAriza.SizeMode = PictureBoxSizeMode.Zoom;
+            logoAriza.TabIndex = 0;
+            logoAriza.TabStop = false;
+            // 
+            // marcaAriza
+            // 
+            marcaAriza.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            marcaAriza.Font = new Font("Segoe UI", 34F, FontStyle.Bold);
+            marcaAriza.Location = new Point(220, 0);
+            marcaAriza.Name = "marcaAriza";
+            marcaAriza.Size = new Size(474, 108);
+            marcaAriza.TabIndex = 1;
+            marcaAriza.Text = "ARIZA";
+            marcaAriza.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // btnMenuPrincpal
             // 
-            btnMenuPrincpal.Location = new Point(615, 53);
-            btnMenuPrincpal.Margin = new Padding(3, 4, 3, 4);
+            btnMenuPrincpal.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnMenuPrincpal.Location = new Point(734, 35);
             btnMenuPrincpal.Name = "btnMenuPrincpal";
-            btnMenuPrincpal.Size = new Size(239, 31);
+            btnMenuPrincpal.Size = new Size(160, 38);
             btnMenuPrincpal.TabIndex = 0;
-            btnMenuPrincpal.Text = "Menu Principal";
+            btnMenuPrincpal.Text = "Menú Principal";
             btnMenuPrincpal.UseVisualStyleBackColor = true;
             btnMenuPrincpal.Click += btnMenuPrincpal_Click;
             // 
             // txtNombreCompleto
             // 
-            txtNombreCompleto.Location = new Point(44, 97);
+            txtNombreCompleto.Location = new Point(30, 200);
             txtNombreCompleto.Name = "txtNombreCompleto";
-            txtNombreCompleto.Size = new Size(217, 27);
+            txtNombreCompleto.Size = new Size(410, 27);
             txtNombreCompleto.TabIndex = 1;
             // 
             // txtCorreo
             // 
-            txtCorreo.Location = new Point(44, 256);
+            txtCorreo.Location = new Point(30, 262);
             txtCorreo.Name = "txtCorreo";
-            txtCorreo.Size = new Size(217, 27);
-            txtCorreo.TabIndex = 2;
+            txtCorreo.Size = new Size(410, 27);
+            txtCorreo.TabIndex = 3;
             // 
             // txtTelefono
             // 
-            txtTelefono.Location = new Point(44, 164);
+            txtTelefono.Location = new Point(470, 200);
             txtTelefono.Name = "txtTelefono";
-            txtTelefono.Size = new Size(217, 27);
-            txtTelefono.TabIndex = 3;
+            txtTelefono.Size = new Size(414, 27);
+            txtTelefono.TabIndex = 2;
+            // 
+            // txtBuscarCliente
+            // 
+            txtBuscarCliente.Location = new Point(470, 262);
+            txtBuscarCliente.Name = "txtBuscarCliente";
+            txtBuscarCliente.Size = new Size(264, 27);
+            txtBuscarCliente.TabIndex = 4;
             // 
             // btnGuardarCliente
             // 
-            btnGuardarCliente.Location = new Point(44, 312);
+            btnGuardarCliente.Location = new Point(248, 315);
             btnGuardarCliente.Name = "btnGuardarCliente";
-            btnGuardarCliente.Size = new Size(94, 29);
-            btnGuardarCliente.TabIndex = 4;
-            btnGuardarCliente.Text = "Guardar";
+            btnGuardarCliente.Size = new Size(200, 38);
+            btnGuardarCliente.TabIndex = 7;
+            btnGuardarCliente.Text = "Guardar cliente";
             btnGuardarCliente.UseVisualStyleBackColor = true;
+            btnGuardarCliente.Visible = false;
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(167, 312);
+            btnLimpiar.Location = new Point(902, 315);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(94, 29);
-            btnLimpiar.TabIndex = 5;
-            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.Size = new Size(200, 38);
+            btnLimpiar.TabIndex = 10;
+            btnLimpiar.Text = "Cancelar";
             btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Visible = false;
+            // 
+            // btnEditarCliente
+            // 
+            btnEditarCliente.Location = new Point(30, 315);
+            btnEditarCliente.Name = "btnEditarCliente";
+            btnEditarCliente.Size = new Size(200, 38);
+            btnEditarCliente.TabIndex = 6;
+            btnEditarCliente.Text = "Agregar cliente";
+            btnEditarCliente.UseVisualStyleBackColor = true;
+            // 
+            // btnActualizarCliente
+            // 
+            btnActualizarCliente.Location = new Point(466, 315);
+            btnActualizarCliente.Name = "btnActualizarCliente";
+            btnActualizarCliente.Size = new Size(200, 38);
+            btnActualizarCliente.TabIndex = 8;
+            btnActualizarCliente.Text = "Actualizar cliente";
+            btnActualizarCliente.UseVisualStyleBackColor = true;
+            btnActualizarCliente.Visible = false;
+            // 
+            // btnBuscarCliente
+            // 
+            btnBuscarCliente.Location = new Point(744, 260);
+            btnBuscarCliente.Name = "btnBuscarCliente";
+            btnBuscarCliente.Size = new Size(140, 32);
+            btnBuscarCliente.TabIndex = 5;
+            btnBuscarCliente.Text = "Buscar Cliente";
+            btnBuscarCliente.UseVisualStyleBackColor = true;
+            // 
+            // btnEliminarCliente
+            // 
+            btnEliminarCliente.Location = new Point(684, 315);
+            btnEliminarCliente.Name = "btnEliminarCliente";
+            btnEliminarCliente.Size = new Size(200, 38);
+            btnEliminarCliente.TabIndex = 9;
+            btnEliminarCliente.Text = "Eliminar cliente";
+            btnEliminarCliente.UseVisualStyleBackColor = true;
+            btnEliminarCliente.Visible = false;
             // 
             // dvgClientes
             // 
+            dvgClientes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dvgClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dvgClientes.Location = new Point(12, 371);
+            dvgClientes.Location = new Point(30, 378);
             dvgClientes.Name = "dvgClientes";
             dvgClientes.RowHeadersWidth = 51;
-            dvgClientes.Size = new Size(474, 141);
-            dvgClientes.TabIndex = 6;
+            dvgClientes.Size = new Size(854, 242);
+            dvgClientes.TabIndex = 11;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(75, 64);
+            label1.Location = new Point(30, 176);
             label1.Name = "label1";
-            label1.Size = new Size(134, 20);
-            label1.TabIndex = 7;
-            label1.Text = "Nombre Completo";
+            label1.Size = new Size(132, 20);
+            label1.TabIndex = 1;
+            label1.Text = "Nombre completo";
             label1.Click += label1_Click;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(100, 141);
+            label2.Location = new Point(470, 176);
             label2.Name = "label2";
             label2.Size = new Size(67, 20);
-            label2.TabIndex = 8;
-            label2.Text = "Telefono";
+            label2.TabIndex = 2;
+            label2.Text = "Teléfono";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(75, 220);
+            label3.Location = new Point(30, 238);
             label3.Name = "label3";
             label3.Size = new Size(132, 20);
-            label3.TabIndex = 9;
-            label3.Text = "Correo Electronico";
+            label3.TabIndex = 3;
+            label3.Text = "Correo electrónico";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(100, 29);
+            label4.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            label4.Location = new Point(30, 125);
             label4.Name = "label4";
-            label4.Size = new Size(109, 20);
-            label4.TabIndex = 10;
-            label4.Text = "Ariza - Clientes";
+            label4.Size = new Size(130, 41);
+            label4.TabIndex = 0;
+            label4.Text = "Clientes";
             // 
-            // btnEditarCliente
+            // label5
             // 
-            btnEditarCliente.Location = new Point(640, 117);
-            btnEditarCliente.Name = "btnEditarCliente";
-            btnEditarCliente.Size = new Size(177, 29);
-            btnEditarCliente.TabIndex = 11;
-            btnEditarCliente.Text = "Editar cliente";
-            btnEditarCliente.UseVisualStyleBackColor = true;
-            // 
-            // btnActualizarCliente
-            // 
-            btnActualizarCliente.Location = new Point(640, 164);
-            btnActualizarCliente.Name = "btnActualizarCliente";
-            btnActualizarCliente.Size = new Size(177, 29);
-            btnActualizarCliente.TabIndex = 12;
-            btnActualizarCliente.Text = "Guardar Cambios";
-            btnActualizarCliente.UseVisualStyleBackColor = true;
-            // 
-            // btnBuscarCliente
-            // 
-            btnBuscarCliente.Location = new Point(671, 474);
-            btnBuscarCliente.Name = "btnBuscarCliente";
-            btnBuscarCliente.Size = new Size(146, 29);
-            btnBuscarCliente.TabIndex = 13;
-            btnBuscarCliente.Tag = "";
-            btnBuscarCliente.Text = "Buscar Cliente";
-            btnBuscarCliente.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(692, 522);
-            button2.Name = "button2";
-            button2.Size = new Size(94, 29);
-            button2.TabIndex = 14;
-            button2.Text = "Buscar";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // txtBuscarCliente
-            // 
-            txtBuscarCliente.Location = new Point(680, 422);
-            txtBuscarCliente.Name = "txtBuscarCliente";
-            txtBuscarCliente.Size = new Size(125, 27);
-            txtBuscarCliente.TabIndex = 15;
-            // 
-            // btnEliminarCliente
-            // 
-            btnEliminarCliente.Location = new Point(640, 220);
-            btnEliminarCliente.Name = "btnEliminarCliente";
-            btnEliminarCliente.Size = new Size(177, 29);
-            btnEliminarCliente.TabIndex = 16;
-            btnEliminarCliente.Tag = "";
-            btnEliminarCliente.Text = "Eliminar Cliente";
-            btnEliminarCliente.UseVisualStyleBackColor = true;
+            label5.AutoSize = true;
+            label5.Location = new Point(470, 238);
+            label5.Name = "label5";
+            label5.Size = new Size(100, 20);
+            label5.TabIndex = 4;
+            label5.Text = "Buscar cliente";
             // 
             // FrmClientes
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(914, 600);
-            Controls.Add(btnEliminarCliente);
-            Controls.Add(txtBuscarCliente);
-            Controls.Add(button2);
-            Controls.Add(btnBuscarCliente);
-            Controls.Add(btnActualizarCliente);
-            Controls.Add(btnEditarCliente);
+            BackColor = Color.FromArgb(248, 246, 241);
+            ClientSize = new Size(914, 650);
             Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(dvgClientes);
-            Controls.Add(btnLimpiar);
-            Controls.Add(btnGuardarCliente);
+            Controls.Add(label2);
+            Controls.Add(label3);
+            Controls.Add(label5);
+            Controls.Add(txtNombreCompleto);
             Controls.Add(txtTelefono);
             Controls.Add(txtCorreo);
-            Controls.Add(txtNombreCompleto);
-            Controls.Add(btnMenuPrincpal);
-            Margin = new Padding(3, 4, 3, 4);
+            Controls.Add(txtBuscarCliente);
+            Controls.Add(btnBuscarCliente);
+            Controls.Add(btnEditarCliente);
+            Controls.Add(btnGuardarCliente);
+            Controls.Add(btnActualizarCliente);
+            Controls.Add(btnEliminarCliente);
+            Controls.Add(btnLimpiar);
+            Controls.Add(dvgClientes);
+            Controls.Add(panelEncabezado);
             Name = "FrmClientes";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Ariza - Clientes";
+            panelEncabezado.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)logoAriza).EndInit();
             ((System.ComponentModel.ISupportInitialize)dvgClientes).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -230,27 +266,33 @@
 
         #endregion
 
+        private Panel panelEncabezado;
+        private PictureBox logoAriza;
+        private Label marcaAriza;
+
         private Button btnMenuPrincpal;
         private TextBox txtNombreCompleto;
         private TextBox txtCorreo;
         private TextBox txtTelefono;
+        private TextBox txtBuscarCliente;
+
         private Button btnGuardarCliente;
         private Button btnLimpiar;
         private DataGridView dvgClientes;
+
         private Label label1;
         private Label label2;
         private Label label3;
         private Label label4;
+        private Label label5;
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-            // Puedes dejarlo vacío si no necesitas lógica específica
-        }
         private Button btnEditarCliente;
         private Button btnActualizarCliente;
         private Button btnBuscarCliente;
-        private Button button2;
-        private TextBox txtBuscarCliente;
         private Button btnEliminarCliente;
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+        }
     }
 }

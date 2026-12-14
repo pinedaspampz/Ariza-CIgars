@@ -23,7 +23,7 @@ namespace Ariza.Clientes
 
             txtTelefono.MaxLength = 9; //siempre validación telefono 
             txtTelefono.TextChanged += txtTelefono_TextChanged; //validación del tefono 
-            ConfigurarDiseno();
+            
 
             // Dejar una sola conexión para cada evento.
             Load -= FrmClientes_Load;
@@ -69,114 +69,6 @@ namespace Ariza.Clientes
             ActualizarBotones();
         }
 
-        private void ConfigurarDiseno()
-        {
-            Color beigeAriza = Color.FromArgb(234, 220, 185);
-
-            ClientSize = new Size(914, 650);
-            MinimumSize = Size;
-            StartPosition = FormStartPosition.CenterScreen;
-            BackColor = Color.FromArgb(248, 246, 241);
-
-            button2.Visible = false;
-
-            Panel encabezado = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 108,
-                BackColor = beigeAriza
-            };
-
-            PictureBox logoAriza = new PictureBox
-            {
-                Image = Properties.Resources.arizat,
-                SizeMode = PictureBoxSizeMode.Zoom,
-                Bounds = new Rectangle(30, 8, 78, 92)
-            };
-
-            Label marcaAriza = new Label
-            {
-                Text = "ARIZA",
-                AutoSize = false,
-                Font = new Font("Segoe UI", 34F, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleCenter,
-                Size = new Size(350, 108)
-            };
-
-            encabezado.Controls.Add(logoAriza);
-            encabezado.Controls.Add(marcaAriza);
-            Controls.Add(encabezado);
-
-            encabezado.Controls.Add(btnMenuPrincpal);
-
-            btnMenuPrincpal.Text = "Menú Principal";
-            btnMenuPrincpal.Size = new Size(160, 38);
-            btnMenuPrincpal.Anchor =
-                AnchorStyles.Top | AnchorStyles.Left;
-
-            encabezado.Resize += (sender, e) =>
-            {
-                marcaAriza.Left =
-                    (encabezado.ClientSize.Width - marcaAriza.Width) / 2;
-
-                btnMenuPrincpal.Location =
-                    new Point(encabezado.ClientSize.Width - 180, 35);
-            };
-
-            marcaAriza.Left =
-                (encabezado.ClientSize.Width - marcaAriza.Width) / 2;
-
-            btnMenuPrincpal.Location =
-                new Point(encabezado.ClientSize.Width - 180, 35);
-
-            btnMenuPrincpal.BringToFront();
-
-            label4.Text = "Clientes";
-            label4.Font = new Font(
-                "Segoe UI", 18F, FontStyle.Bold);
-            label4.Location = new Point(30, 125);
-
-            label1.Text = "Nombre completo";
-            label1.Location = new Point(30, 176);
-            txtNombreCompleto.SetBounds(30, 200, 410, 28);
-
-            label2.Text = "Teléfono";
-            label2.Location = new Point(470, 176);
-            txtTelefono.SetBounds(470, 200, 414, 28);
-
-            label3.Text = "Correo electrónico";
-            label3.Location = new Point(30, 238);
-            txtCorreo.SetBounds(30, 262, 410, 28);
-
-            Controls.Add(new Label
-            {
-                Text = "Buscar cliente",
-                AutoSize = true,
-                Location = new Point(470, 238)
-            });
-
-            txtBuscarCliente.SetBounds(470, 262, 264, 28);
-            btnBuscarCliente.SetBounds(744, 260, 140, 32);
-
-            txtBuscarCliente.Visible = true;
-            txtBuscarCliente.Enabled = true;
-            btnBuscarCliente.Visible = true;
-            btnBuscarCliente.Enabled = true;
-
-            // Reutilizar el botón Editar como Agregar.
-            btnEditarCliente.Text = "Agregar cliente";
-            btnActualizarCliente.Text = "Actualizar cliente";
-            btnGuardarCliente.Text = "Guardar cliente";
-            btnLimpiar.Text = "Cancelar";
-
-            btnGuardarCliente.UseVisualStyleBackColor = false;
-            btnGuardarCliente.BackColor = beigeAriza;
-
-            dvgClientes.SetBounds(30, 378, 854, 242);
-            dvgClientes.Anchor =
-                AnchorStyles.Top | AnchorStyles.Bottom |
-                AnchorStyles.Left | AnchorStyles.Right;
-        }
 
         private void ActualizarBotones()
         {
@@ -200,55 +92,8 @@ namespace Ariza.Clientes
             txtNombreCompleto.ReadOnly = !puedeEditar;
             txtTelefono.ReadOnly = !puedeEditar;
             txtCorreo.ReadOnly = !puedeEditar;
-
-            // Acomodar solo los botones visibles, sin dejar huecos.
-            int posicionX = 30;
-
-            Button[] botones =
-            {
-                btnEditarCliente,
-                btnGuardarCliente,
-                btnActualizarCliente,
-                btnEliminarCliente,
-                btnLimpiar
-            };
-
-            foreach (Button boton in botones)
-            {
-                // Se consulta la visibilidad local al abrir el formulario.
-                bool mostrar;
-
-                if (boton == btnEditarCliente)
-                {
-                    mostrar = puedeEditar;
-                }
-                else if (boton == btnGuardarCliente)
-                {
-                    mostrar = puedeEditar && creandoCliente;
-                }
-                else if (boton == btnActualizarCliente)
-                {
-                    mostrar = puedeEditar &&
-                              haySeleccion && !creandoCliente;
-                }
-                else if (boton == btnEliminarCliente)
-                {
-                    mostrar =
-                        ClaseSesionUsuario.Rol == RolUsuario.Administrador &&
-                        haySeleccion && !creandoCliente;
-                }
-                else
-                {
-                    mostrar = creandoCliente || haySeleccion;
-                }
-
-                if (mostrar)
-                {
-                    boton.SetBounds(posicionX, 315, 200, 38);
-                    posicionX += 218;
-                }
-            }
         }
+
 
         private void FrmClientes_Load(object sender, EventArgs e)
         {

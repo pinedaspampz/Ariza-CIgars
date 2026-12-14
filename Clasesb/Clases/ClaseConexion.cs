@@ -9,7 +9,7 @@ namespace Clases.Clases
     public class ClaseConexion
     {
         private readonly string cadenaConexion =
-        "Server=localhost\\SQLEXPRESS;Database=ArizaCigars;Trusted_Connection=True;TrustServerCertificate=True;";
+        "Server=localhost;Database=ArizaCigars;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public SqlConnection ObtenerConexion()
         {
